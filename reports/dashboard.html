@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>SDC Detection Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #0f172a; color: #e2e8f0; }
+  h1, h2 { color: #38bdf8; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; background: #1e293b; }
+  th, td { border: 1px solid #334155; padding: 0.6rem 0.8rem; text-align: left; }
+  th { background: #0f172a; color: #94a3b8; }
+  .card { background: #1e293b; padding: 1rem 1.5rem; border-radius: 8px; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+  <h1>Hardware-Assisted AI System for Detecting Silent Computing Errors</h1>
+  <p>Total evaluated runs (held-out seeds &amp; unseen fault types): <b>192</b></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Configuration</th><th>SDC Detected</th><th>Missed</th>
+        <th>Detection Rate</th><th>FPR</th><th>Avg Latency</th><th>Overhead</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><code>no_protection</code></td><td>0/70</td><td>70</td><td><b>0.0%</b></td><td>0.0%</td><td>0.0 ms</td><td>0.0%</td></tr>
+<tr><td><code>hw_monitor_only</code></td><td>30/70</td><td>40</td><td><b>42.86%</b></td><td>0.0%</td><td>0.064 ms</td><td>2.0%</td></tr>
+<tr><td><code>algo_checks_only</code></td><td>70/70</td><td>0</td><td><b>100.0%</b></td><td>0.0%</td><td>0.037 ms</td><td>8.0%</td></tr>
+<tr><td><code>ai_detector_only</code></td><td>70/70</td><td>0</td><td><b>100.0%</b></td><td>100.0%</td><td>0.177 ms</td><td>12.0%</td></tr>
+<tr><td><code>combined_system</code></td><td>70/70</td><td>0</td><td><b>100.0%</b></td><td>100.0%</td><td>0.2779 ms</td><td>15.0%</td></tr>
+<tr><td><code>full_duplication</code></td><td>70/70</td><td>0</td><td><b>100.0%</b></td><td>0.0%</td><td>0.4966 ms</td><td>100.0%</td></tr></tbody>
+  </table>
+  <div class="card">
+    <h2>FPGA Resource Estimates (hw_monitor.v)</h2>
+    <p>LUTs: <b>185</b> | FFs: <b>131</b> | DSPs: <b>0</b> | BRAMs: <b>0</b></p>
+    <p>Mod-3 residue uses small LUT comparators/adders; 4x 32-bit counters = 128 FFs + 3 alert FFs.</p>
+  </div>
+</body>
+</html>
